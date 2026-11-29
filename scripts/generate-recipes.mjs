@@ -42,7 +42,7 @@ if (extra.some(r => r.added === today)) { console.log("Already added recipes tod
 const known = [...new Set([...builtIn, ...extra.map(r => r.name)])];
 
 const prompt = `You write original, tested-style keto recipes for a UK recipe app used by home cooks.
-Submit exactly ${COUNT} recipes by calling the submit_recipes tool.
+Submit exactly ${COUNT} recipes. You must do this by calling the submit_recipes tool, and not by writing the recipes as text.
 
 Each recipe has these fields:
 - "name": appetising and specific
@@ -96,16 +96,24 @@ async function ask() {
       model: MODEL,
       max_tokens: 8000,
       tools: [{ name: "submit_recipes", description: "Submit the finished recipes.", input_schema: RECIPE_SCHEMA }],
-      tool_choice: { type: "tool", name: "submit_recipes" },
       messages: [{ role: "user", content: prompt }]
     })
   });
   if (!res.ok) throw new Error(`API error ${res.status}: ${await res.text()}`);
   const data = await res.json();
   const block = data.content.find(b => b.type === "tool_use");
-  if (!block) throw new Error("The reply had no recipes in it");
-  let list = block.input && block.input.recipes;
-  if (typeof list === "string") list = JSON.parse(list);
+  let list;
+  if (block) {
+    list = block.input && block.input.recipes;
+    if (typeof list === "string") list = JSON.parse(list);
+  } else {
+    // Backup: the model answered in plain text instead of using the tool.
+    const text = data.content.filter(b => b.type === "text").map(b => b.text).join("");
+    const start = text.indexOf("["), end = text.lastIndexOf("]");
+    if (start < 0 || end < 0) throw new Error("The reply had no recipes in it");
+    list = JSON.parse(text.slice(start, end + 1));
+  }
+  if (data.stop_reason === "max_tokens") console.warn("Warning: reply was cut off; using what arrived.");
   return list;
 }
 
