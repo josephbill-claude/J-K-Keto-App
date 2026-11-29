@@ -1,5 +1,255 @@
 [
  {
+  "id": "brussels-sprout-and-smoked-bacon-hash-wi",
+  "meal": "breakfast",
+  "name": "Brussels Sprout and Smoked Bacon Hash with Fried Eggs",
+  "blurb": "Crisp shredded sprouts and smoky bacon topped with runny eggs, a proper cold-morning breakfast.",
+  "mins": 25,
+  "serves": 2,
+  "carbs": 8,
+  "contains": [
+   "pork",
+   "eggs"
+  ],
+  "ing": [
+   "250g Brussels sprouts",
+   "150g smoked streaky bacon, chopped",
+   "1/2 small red onion",
+   "2 tbsp olive oil",
+   "1 tsp smoked paprika",
+   "4 sprigs fresh thyme",
+   "4 medium eggs",
+   "Salt and black pepper"
+  ],
+  "steps": [
+   "Trim and finely shred the sprouts, and thinly slice the red onion.",
+   "Fry the bacon in 1 tbsp olive oil in a large frying pan over a medium heat for 5 minutes until crisp. Lift out and set aside, leaving the fat in the pan.",
+   "Add the sprouts, onion, paprika and thyme leaves to the pan. Fry for 8 minutes, stirring now and then, until golden and tender. Stir the bacon back in and divide between two plates.",
+   "Heat the remaining oil in the same pan and fry the eggs to your liking. Place on the hash and season well."
+  ],
+  "added": "2026-11-29"
+ },
+ {
+  "id": "slow-cooked-beef-shin-with-celeriac-and-",
+  "meal": "main",
+  "name": "Slow-Cooked Beef Shin with Celeriac and Thyme",
+  "blurb": "Fall-apart beef shin simmered in a rich thyme and tomato gravy with tender celeriac chunks.",
+  "mins": 180,
+  "serves": 4,
+  "carbs": 9,
+  "contains": [
+   "beef"
+  ],
+  "ing": [
+   "800g beef shin, cut into large chunks",
+   "300g celeriac, peeled and cut into 3cm chunks",
+   "1 small onion",
+   "2 celery sticks",
+   "3 garlic cloves",
+   "2 tbsp tomato purée",
+   "500ml beef stock",
+   "1 tbsp red wine vinegar",
+   "2 tbsp olive oil",
+   "6 sprigs fresh thyme",
+   "2 bay leaves",
+   "Salt and black pepper"
+  ],
+  "steps": [
+   "Heat the oven to 160°C (140°C fan). Season the beef and brown in the olive oil in a large casserole over a high heat in two batches. Set aside.",
+   "In the same pot, soften the diced onion and celery for 5 minutes. Add the garlic and tomato purée and cook for 1 minute.",
+   "Return the beef to the pot with the stock, vinegar, thyme and bay. Bring to a simmer, cover and cook in the oven for 2 hours.",
+   "Stir in the celeriac, cover again and cook for another 45 minutes until the beef is tender and the sauce has thickened. Remove the herb stalks and bay leaves, then serve."
+  ],
+  "added": "2026-11-29"
+ },
+ {
+  "id": "hake-in-saffron-and-fennel-broth",
+  "meal": "main",
+  "name": "Hake in Saffron and Fennel Broth",
+  "blurb": "Delicate hake fillets poached in a fragrant saffron, fennel and orange-scented tomato broth.",
+  "mins": 35,
+  "serves": 4,
+  "carbs": 7,
+  "contains": [
+   "fish"
+  ],
+  "ing": [
+   "4 hake fillets (about 150g each)",
+   "1 large fennel bulb (about 300g)",
+   "200g tinned chopped tomatoes",
+   "300ml fish stock",
+   "3 garlic cloves",
+   "2 tbsp olive oil",
+   "1 large pinch saffron strands",
+   "2 strips orange zest",
+   "2 tbsp chopped fresh flat-leaf parsley",
+   "Salt and black pepper"
+  ],
+  "steps": [
+   "Slice the fennel thinly, keeping a few fronds for serving. Soften in the olive oil in a wide, deep pan over a medium heat for 8 minutes, then add the sliced garlic for 1 minute.",
+   "Add the tomatoes, stock, saffron and orange zest. Simmer for 10 minutes until slightly reduced.",
+   "Season the hake and nestle it skin-side up into the broth. Cover and cook gently for 6–8 minutes until the fish flakes.",
+   "Scatter with parsley and the reserved fennel fronds and serve in shallow bowls."
+  ],
+  "added": "2026-11-29"
+ },
+ {
+  "id": "slow-roast-lamb-shoulder-with-anchovy-ro",
+  "meal": "main",
+  "name": "Slow-Roast Lamb Shoulder with Anchovy, Rosemary and Celeriac",
+  "blurb": "Tender lamb studded with garlic, anchovy and rosemary, roasted over golden celeriac wedges.",
+  "mins": 225,
+  "serves": 6,
+  "carbs": 5,
+  "contains": [
+   "lamb",
+   "fish",
+   "poultry"
+  ],
+  "ing": [
+   "1.5kg bone-in lamb shoulder",
+   "6 anchovy fillets in oil, drained",
+   "4 garlic cloves",
+   "3 sprigs fresh rosemary",
+   "2 tbsp olive oil",
+   "1 lemon",
+   "300g celeriac, peeled and cut into wedges",
+   "200ml hot chicken or lamb stock",
+   "Salt and black pepper"
+  ],
+  "steps": [
+   "Heat the oven to 160°C (140°C fan). Mash the anchovies with the chopped garlic, rosemary leaves, lemon zest and 1 tbsp olive oil into a paste.",
+   "Score the lamb all over with a sharp knife and rub the paste into the cuts. Season with pepper.",
+   "Toss the celeriac in the remaining oil and scatter in a roasting tin. Sit the lamb on top, pour in the stock and cover tightly with foil. Roast for 3 hours.",
+   "Remove the foil, turn the oven up to 200°C (180°C fan) and roast for 20–30 minutes until browned. Rest for 15 minutes, squeeze over the lemon juice and pull apart to serve with the pan juices."
+  ],
+  "added": "2026-11-29"
+ },
+ {
+  "id": "savoy-cabbage-rolls-with-pork-and-fennel",
+  "meal": "main",
+  "name": "Savoy Cabbage Rolls with Pork and Fennel in Tomato Sauce",
+  "blurb": "Tender cabbage parcels filled with fennel-spiced pork, baked in a simple garlicky tomato sauce.",
+  "mins": 70,
+  "serves": 4,
+  "carbs": 8,
+  "contains": [
+   "pork",
+   "eggs"
+  ],
+  "ing": [
+   "1 Savoy cabbage (8 large outer leaves)",
+   "500g pork mince",
+   "1 small onion, finely diced",
+   "1 egg",
+   "1 tsp fennel seeds, lightly crushed",
+   "400g tin chopped tomatoes",
+   "1 tbsp tomato purée",
+   "2 garlic cloves",
+   "1 tbsp olive oil",
+   "1 tsp dried oregano",
+   "Salt and black pepper"
+  ],
+  "steps": [
+   "Heat the oven to 180°C (160°C fan). Blanch the cabbage leaves in boiling water for 3 minutes, drain, and trim out the thick part of each stem.",
+   "Mix the pork, onion, egg, fennel seeds, half the oregano, salt and pepper. Divide into eight and roll each portion inside a leaf, tucking in the sides.",
+   "Mix the tomatoes, purée, crushed garlic, olive oil and remaining oregano in a baking dish. Nestle the rolls seam-side down in the sauce.",
+   "Cover with foil and bake for 40 minutes, removing the foil for the last 10, until the pork is cooked through and the sauce is thick."
+  ],
+  "added": "2026-11-29"
+ },
+ {
+  "id": "sage-and-pancetta-turkey-escalopes-with-",
+  "meal": "main",
+  "name": "Sage and Pancetta Turkey Escalopes with Buttery Cavolo Nero",
+  "blurb": "Pan-fried turkey wrapped in pancetta and sage, served over garlicky buttered cavolo nero.",
+  "mins": 30,
+  "serves": 4,
+  "carbs": 4,
+  "contains": [
+   "poultry",
+   "pork",
+   "dairy"
+  ],
+  "ing": [
+   "4 turkey breast escalopes (about 125g each)",
+   "8 thin slices pancetta",
+   "12 fresh sage leaves",
+   "300g cavolo nero, stems removed and leaves shredded",
+   "40g butter",
+   "2 tbsp olive oil",
+   "2 garlic cloves",
+   "1/2 lemon",
+   "Salt and black pepper"
+  ],
+  "steps": [
+   "Season the turkey with pepper. Lay 3 sage leaves on each escalope and wrap with 2 slices of pancetta, securing with a cocktail stick if needed.",
+   "Heat the olive oil in a large frying pan over a medium heat and cook the escalopes for 5–6 minutes each side until golden and cooked through. Rest on a plate.",
+   "Melt the butter in the same pan, add the sliced garlic for 30 seconds, then the cavolo nero with a splash of water. Cook for 5 minutes until tender.",
+   "Squeeze in the lemon juice, season and serve the greens topped with the turkey."
+  ],
+  "added": "2026-11-29"
+ },
+ {
+  "id": "keto-pigs-in-blankets-with-dijon-dip",
+  "meal": "snack",
+  "name": "Keto Pigs in Blankets with Dijon Dip",
+  "blurb": "Pork chipolatas wrapped in streaky bacon and roasted until crisp, perfect for festive nibbling.",
+  "mins": 35,
+  "serves": 8,
+  "carbs": 1,
+  "contains": [
+   "pork"
+  ],
+  "ing": [
+   "16 chipolatas (100% pork, no rusk)",
+   "8 rashers smoked streaky bacon",
+   "1 tbsp olive oil",
+   "2 sprigs fresh rosemary",
+   "3 tbsp sugar-free Dijon mustard",
+   "Black pepper"
+  ],
+  "steps": [
+   "Heat the oven to 200°C (180°C fan) and line a baking tray with baking paper.",
+   "Stretch each bacon rasher with the back of a knife, halve it, and wrap one piece around each chipolata.",
+   "Place on the tray seam-side down, drizzle with the olive oil, add the rosemary leaves and a grind of pepper.",
+   "Roast for 25 minutes, turning once, until the bacon is crisp. Serve hot with the mustard for dipping."
+  ],
+  "added": "2026-11-29"
+ },
+ {
+  "id": "gingerbread-almond-cookies",
+  "meal": "dessert",
+  "name": "Gingerbread Almond Cookies",
+  "blurb": "Warmly spiced, chewy ginger cookies made with ground almonds and sweetened with erythritol.",
+  "mins": 30,
+  "serves": 12,
+  "carbs": 2,
+  "contains": [
+   "eggs",
+   "nuts"
+  ],
+  "ing": [
+   "200g ground almonds",
+   "60g coconut oil, melted",
+   "60g granulated erythritol",
+   "1 medium egg",
+   "2 tsp ground ginger",
+   "1 tsp ground cinnamon",
+   "1/4 tsp ground cloves",
+   "1/2 tsp baking powder",
+   "1 tsp vanilla extract",
+   "1 pinch salt"
+  ],
+  "steps": [
+   "Heat the oven to 170°C (150°C fan) and line a large baking tray with baking paper.",
+   "Mix the ground almonds, erythritol, spices, baking powder and salt in a bowl. Stir in the egg, melted coconut oil and vanilla to form a soft dough.",
+   "Roll into 12 balls, place on the tray and flatten gently to about 1cm thick.",
+   "Bake for 12–14 minutes until golden at the edges. Cool on the tray for 10 minutes, as they firm up as they cool."
+  ],
+  "added": "2026-11-29"
+ },
+ {
   "id": "harissameatballs",
   "meal": "main",
   "name": "Harissa lamb meatballs",
