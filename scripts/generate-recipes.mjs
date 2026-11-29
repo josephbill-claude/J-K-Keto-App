@@ -42,18 +42,18 @@ if (extra.some(r => r.added === today)) { console.log("Already added recipes tod
 const known = [...new Set([...builtIn, ...extra.map(r => r.name)])];
 
 const prompt = `You write original, tested-style keto recipes for a UK recipe app used by home cooks.
-Return ONLY a JSON array of exactly ${COUNT} recipe objects. No prose, no markdown fences.
+Submit exactly ${COUNT} recipes by calling the submit_recipes tool.
 
-Each object has exactly these fields:
-- "name": string, appetising and specific
-- "blurb": string, one sentence, max 18 words
-- "meal": one of "breakfast" | "main" | "snack" | "dessert"
-- "mins": total minutes, number
-- "serves": number
-- "carbs": net carbs in grams per serving, number, maximum 10
-- "contains": array using only ${JSON.stringify(TAGS)}; list EVERY one present (butter/ghee/cheese/cream = dairy, mayonnaise = eggs, fish sauce/anchovy = fish)
-- "ing": array of ingredient strings, metric quantity first (e.g. "400g beef mince", "2 tbsp olive oil", "1 lime")
-- "steps": array of 3-5 short method steps
+Each recipe has these fields:
+- "name": appetising and specific
+- "blurb": one sentence, max 18 words
+- "meal": breakfast, main, snack or dessert
+- "mins": total minutes
+- "serves": number of servings
+- "carbs": net carbs in grams per serving, maximum 10
+- "contains": every one of ${JSON.stringify(TAGS)} that is present (butter/ghee/cheese/cream = dairy, mayonnaise = eggs, fish sauce/anchovy = fish)
+- "ing": ingredient strings, metric quantity first (e.g. "400g beef mince", "2 tbsp olive oil", "1 lime")
+- "steps": 3-5 short method steps
 
 Mix for this batch: 1 breakfast, ${COUNT - 3} mains, 1 snack, 1 dessert.
 At least ${COUNT - 2} recipes must contain NO poultry and NO dairy.
@@ -62,17 +62,51 @@ Use UK ingredient names (courgette, aubergine, coriander, prawns) and ingredient
 Vary cuisines and proteins. Make them feel seasonal for the week of ${today}.
 Do NOT repeat or closely resemble any of these existing recipes: ${known.join("; ")}.`;
 
+// The recipes come back through a tool call, so the reply is always valid structured data.
+const RECIPE_SCHEMA = {
+  type: "object",
+  properties: {
+    recipes: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          name: { type: "string" },
+          blurb: { type: "string" },
+          meal: { type: "string", enum: MEALS },
+          mins: { type: "number" },
+          serves: { type: "number" },
+          carbs: { type: "number" },
+          contains: { type: "array", items: { type: "string", enum: TAGS } },
+          ing: { type: "array", items: { type: "string" } },
+          steps: { type: "array", items: { type: "string" } }
+        },
+        required: ["name", "blurb", "meal", "mins", "serves", "carbs", "contains", "ing", "steps"]
+      }
+    }
+  },
+  required: ["recipes"]
+};
+
 async function ask() {
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "content-type": "application/json", "x-api-key": KEY, "anthropic-version": "2023-06-01" },
-    body: JSON.stringify({ model: MODEL, max_tokens: 8000, messages: [{ role: "user", content: prompt }] })
+    body: JSON.stringify({
+      model: MODEL,
+      max_tokens: 8000,
+      tools: [{ name: "submit_recipes", description: "Submit the finished recipes.", input_schema: RECIPE_SCHEMA }],
+      tool_choice: { type: "tool", name: "submit_recipes" },
+      messages: [{ role: "user", content: prompt }]
+    })
   });
   if (!res.ok) throw new Error(`API error ${res.status}: ${await res.text()}`);
   const data = await res.json();
-  const text = data.content.filter(b => b.type === "text").map(b => b.text).join("");
-  const json = text.replace(/```json|```/g, "").trim();
-  return JSON.parse(json.slice(json.indexOf("["), json.lastIndexOf("]") + 1));
+  const block = data.content.find(b => b.type === "tool_use");
+  if (!block) throw new Error("The reply had no recipes in it");
+  let list = block.input && block.input.recipes;
+  if (typeof list === "string") list = JSON.parse(list);
+  return list;
 }
 
 function clean(list) {
